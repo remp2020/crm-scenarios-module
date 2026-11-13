@@ -7,10 +7,10 @@ use Crm\ApplicationModule\Models\Event\BeforeEvent;
 use Crm\ApplicationModule\Models\Event\EventGeneratorInterface;
 use Crm\ApplicationModule\Models\Event\EventsStorage;
 use Crm\ScenariosModule\Engine\Dispatcher;
+use Crm\ScenariosModule\Models\CalendarInterval;
 use Crm\ScenariosModule\Repositories\GeneratedEventsRepository;
 use Crm\ScenariosModule\Repositories\JobsRepository;
 use Crm\ScenariosModule\Repositories\TriggersRepository;
-use DateInterval;
 use Nette\Utils\Json;
 
 class BeforeEventGenerator
@@ -54,7 +54,7 @@ class BeforeEventGenerator
 
                 $options = Json::decode(json: $triggerRow->options, forceArrays: true);
                 $minutes = $options['minutes'];
-                $timeOffset = new DateInterval("PT{$minutes}M");
+                $timeOffset = CalendarInterval::fromMinutes((int) $minutes);
 
                 $events = $eventsGenerator->generate($timeOffset);
 

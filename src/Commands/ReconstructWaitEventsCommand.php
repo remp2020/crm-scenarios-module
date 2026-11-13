@@ -81,7 +81,7 @@ class ReconstructWaitEventsCommand extends Command
                 $startedAt = $job->started_at;
                 $options = Json::decode($job->element->options);
                 $minutes = $options->minutes;
-                $executeAt = $startedAt->modifyClone("+{$minutes} minutes");
+                $executeAt = FinishWaitEventHandler::waitUntil($startedAt, (int) $minutes);
 
                 $output->write("Processing job <comment>{$job->id}</comment>, execute date <info>{$executeAt->format(DATE_RFC3339)}</info>: ");
 

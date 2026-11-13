@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace Crm\ScenariosModule\Api;
 
 use Crm\ApiModule\Models\Api\ApiHandler;
+use Crm\ScenariosModule\Events\FinishWaitEventHandler;
 use Crm\ScenariosModule\Repositories\ElementsRepository;
 use Crm\ScenariosModule\Repositories\JobHistoryRepository;
 use Crm\ScenariosModule\Repositories\JobsRepository;
@@ -136,7 +137,7 @@ class ScenariosJourneyJobsApiHandler extends ApiHandler
             return null;
         }
 
-        return DateTime::from($job->started_at)->modify('+' . (int)$minutes . ' minutes');
+        return FinishWaitEventHandler::waitUntil($job->started_at, (int)$minutes);
     }
 
     private function decodeJson(?string $value): mixed

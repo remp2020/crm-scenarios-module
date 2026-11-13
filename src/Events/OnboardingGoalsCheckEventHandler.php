@@ -5,6 +5,7 @@ namespace Crm\ScenariosModule\Events;
 use Crm\ApplicationModule\Hermes\HermesMessage;
 use Crm\OnboardingModule\Repositories\OnboardingGoalsRepository;
 use Crm\OnboardingModule\Repositories\UserOnboardingGoalsRepository;
+use Crm\ScenariosModule\Models\CalendarInterval;
 use Crm\ScenariosModule\Repositories\ElementStatsRepository;
 use Crm\ScenariosModule\Repositories\JobsRepository;
 use Crm\UsersModule\Repositories\UsersRepository;
@@ -50,7 +51,7 @@ class OnboardingGoalsCheckEventHandler extends ScenariosJobsHandler
     {
         $executeAt = null;
         if ($minutesDelay !== null) {
-            $executeAt = (float) (new DateTime("now + {$minutesDelay} minutes"))->getTimestamp();
+            $executeAt = (float) (new DateTime())->add(CalendarInterval::fromMinutes($minutesDelay))->getTimestamp();
         }
 
         return new HermesMessage(self::HERMES_MESSAGE_CODE, [
@@ -124,7 +125,7 @@ class OnboardingGoalsCheckEventHandler extends ScenariosJobsHandler
         //       so there is no check if all user's goals timed out before reaching this point in time
         if (isset($options->timeoutMinutes)) {
             $timeoutMinutes = (int) $options->timeoutMinutes;
-            $timeoutDate = DateTime::from($job->created_at)->add(new \DateInterval("PT{$timeoutMinutes}M"));
+            $timeoutDate = DateTime::from($job->created_at)->add(CalendarInterval::fromMinutes($timeoutMinutes));
 
             if (new DateTime("now") >= $timeoutDate) {
                 $this->timeoutUserOnboardingGoals($user->id, $onboardingGoalsIds);

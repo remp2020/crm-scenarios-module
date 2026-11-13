@@ -88,6 +88,18 @@ class AfterLastSubscriptionEndedEventGeneratorTest extends BaseTestCase
                 'subscriptionEndTime' => $conditionDateTimeThreshold, // same as scenario condition - upper threshold
                 'expectedResult' => true, // should be triggered
             ],
+            'endedThresholdDaysAgoAcrossClockChange' => [
+                'now' => new DateTime('2026-11-06 18:46:07'),
+                'lastSubscriptionEndedMinutesAgoCondition' => 14 * 24 * 60,
+                'subscriptionEndTime' => new DateTime('2026-10-23 18:46:07'), // same local time 14 days ago
+                'expectedResult' => true,
+            ],
+            'endedRightAfterSkippedHourOfSpringClockChange' => [
+                'now' => new DateTime('2027-03-28 03:00:00'),
+                'lastSubscriptionEndedMinutesAgoCondition' => 14 * 24 * 60,
+                'subscriptionEndTime' => new DateTime('2027-03-14 02:10:00'),
+                'expectedResult' => true,
+            ],
             'ended15MinutesBeforeThreshold' => [
                 'now' => $now,
                 'lastSubscriptionEndedMinutesAgoCondition' => $conditionEnded60daysAgoInMinutes,

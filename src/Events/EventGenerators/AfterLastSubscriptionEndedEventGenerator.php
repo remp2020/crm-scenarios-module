@@ -30,9 +30,9 @@ class AfterLastSubscriptionEndedEventGenerator implements EventGeneratorInterfac
 
     public function generate(DateInterval $timeOffset): array
     {
-        $lastEndTimeTo = DateTime::from($this->getNow());
-        $lastEndTimeTo->sub($timeOffset);
-        $lastEndTimeFrom = (clone $lastEndTimeTo)->sub(new DateInterval("PT30M"));
+        $now = DateTime::from($this->getNow());
+        $lastEndTimeTo = (clone $now)->sub($timeOffset);
+        $lastEndTimeFrom = (clone $now)->sub(new DateInterval('PT30M'))->sub($timeOffset);
 
         return array_map(function (Row $lastSubscriptionRow) {
             $parameters['user_id'] = $lastSubscriptionRow['user_id'];

@@ -28,10 +28,9 @@ class BeforeRecurrentPaymentExpiresEventGenerator implements EventGeneratorInter
 
     public function generate(DateInterval $timeOffset): array
     {
-        $endTimeTo = new DateTime();
-        $endTimeTo->add($timeOffset);
-
-        $endTimeFrom = $endTimeTo->modifyClone("-30 minutes");
+        $now = new DateTime();
+        $endTimeTo = (clone $now)->add($timeOffset);
+        $endTimeFrom = (clone $now)->sub(new DateInterval('PT30M'))->add($timeOffset);
 
         return array_map(function (ActiveRow $recurrentPaymentRow) {
             $parameters['user_id'] = $recurrentPaymentRow->user_id;

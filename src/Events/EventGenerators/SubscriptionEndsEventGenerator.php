@@ -32,10 +32,9 @@ class SubscriptionEndsEventGenerator implements EventGeneratorInterface, EventGe
      */
     public function generate(DateInterval $timeOffset): array
     {
-        $endTimeTo = new DateTime();
-        $endTimeTo->add($timeOffset);
-
-        $endTimeFrom = $endTimeTo->modifyClone("-30 minutes");
+        $now = new DateTime();
+        $endTimeTo = (clone $now)->add($timeOffset);
+        $endTimeFrom = (clone $now)->sub(new DateInterval('PT30M'))->add($timeOffset);
 
         return array_filter(array_map(function (ActiveRow $subscriptionRow) {
             $parameters['user_id'] = $subscriptionRow->user_id;

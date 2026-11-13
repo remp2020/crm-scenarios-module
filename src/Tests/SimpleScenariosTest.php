@@ -8,6 +8,7 @@ use Crm\PaymentsModule\Repositories\PaymentGatewaysRepository;
 use Crm\PaymentsModule\Repositories\PaymentMethodsRepository;
 use Crm\PaymentsModule\Repositories\PaymentsRepository;
 use Crm\PaymentsModule\Repositories\RecurrentPaymentsRepository;
+use Crm\ScenariosModule\Events\FinishWaitEventHandler;
 use Crm\ScenariosModule\Repositories\ElementsRepository;
 use Crm\ScenariosModule\Repositories\JobsRepository;
 use Crm\ScenariosModule\Repositories\ScenariosRepository;
@@ -27,6 +28,7 @@ use League\Event\EventInterface;
 use Nette\Database\Table\ActiveRow;
 use Nette\Utils\DateTime;
 use Nette\Utils\Json;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 class SimpleScenariosTest extends BaseTestCase
 {
@@ -162,6 +164,28 @@ class SimpleScenariosTest extends BaseTestCase
         $this->engine->run(1); // job should be deleted
 
         $this->assertCount(0, $this->jobsRepository->getFinishedJobs()->fetchAll());
+    }
+
+    public static function provideWaitsAcrossClockChange(): array
+    {
+        return [
+            'WholeDays_EndsAtSameLocalTime' => [
+                'minutes' => 14 * 24 * 60,
+                'expectedWaitUntil' => '2026-11-06 18:46:07',
+            ],
+            'NotWholeDays_CountsElapsedMinutes' => [
+                'minutes' => 14 * 24 * 60 + 30,
+                'expectedWaitUntil' => '2026-11-06 18:16:07',
+            ],
+        ];
+    }
+
+    #[DataProvider('provideWaitsAcrossClockChange')]
+    public function testWaitUntilCountsWholeDaysAsCalendarDays(int $minutes, string $expectedWaitUntil): void
+    {
+        $waitUntil = FinishWaitEventHandler::waitUntil(new DateTime('2026-10-23 18:46:07'), $minutes);
+
+        $this->assertEquals(new DateTime($expectedWaitUntil), $waitUntil);
     }
 
     public function testUserRegisteredSegmentScenario()

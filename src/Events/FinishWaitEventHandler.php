@@ -3,7 +3,9 @@
 namespace Crm\ScenariosModule\Events;
 
 use Crm\ApplicationModule\Hermes\HermesMessage;
+use Crm\ScenariosModule\Models\CalendarInterval;
 use Crm\ScenariosModule\Repositories\JobsRepository;
+use DateTimeInterface;
 use Nette\Utils\DateTime;
 use Tomaj\Hermes\MessageInterface;
 
@@ -32,7 +34,12 @@ class FinishWaitEventHandler extends ScenariosJobsHandler
 
     public static function createHermesMessage($jobId, int $minutesDelay)
     {
-        $executeAt = (float) (new DateTime("now + {$minutesDelay} minutes"))->getTimestamp();
+        $executeAt = (float) self::waitUntil(new DateTime(), $minutesDelay)->getTimestamp();
         return new HermesMessage(self::HERMES_MESSAGE_CODE, ['job_id' => $jobId], null, null, $executeAt);
+    }
+
+    public static function waitUntil(DateTimeInterface $startedAt, int $minutes): DateTime
+    {
+        return DateTime::from($startedAt)->add(CalendarInterval::fromMinutes($minutes));
     }
 }
