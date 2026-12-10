@@ -66,6 +66,7 @@ use Crm\ScenariosModule\Scenarios\TriggerHandlers\SubscriptionUpgradedTriggerHan
 use Crm\ScenariosModule\Scenarios\TriggerHandlers\TestUserTriggerHandler;
 use Crm\ScenariosModule\Scenarios\TriggerHandlers\UserConfirmedTriggerHandler;
 use Crm\ScenariosModule\Scenarios\TriggerHandlers\UserRegisteredTriggerHandler;
+use Crm\ScenariosModule\Scenarios\TriggerHandlers\UserSignedInTriggerHandler;
 use Crm\ScenariosModule\Seeders\SegmentGroupsSeeder;
 use Nette\DI\Container;
 use Tomaj\Hermes\Dispatcher;
@@ -186,6 +187,7 @@ class ScenariosModule extends CrmModule
         $triggerManager->registerTriggerHandler($this->getInstance(NewInvoiceTriggerHandler::class));
         $triggerManager->registerTriggerHandler($this->getInstance(NewAddressTriggerHandler::class));
         $triggerManager->registerTriggerHandler($this->getInstance(UserConfirmedTriggerHandler::class));
+        $triggerManager->registerTriggerHandler($this->getInstance(UserSignedInTriggerHandler::class));
     }
 
     public function registerEvents(EventsStorage $eventsStorage)

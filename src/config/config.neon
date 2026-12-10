@@ -98,6 +98,7 @@ services:
 	- Crm\ScenariosModule\Scenarios\TriggerHandlers\NewInvoiceTriggerHandler
 	- Crm\ScenariosModule\Scenarios\TriggerHandlers\NewAddressTriggerHandler
 	- Crm\ScenariosModule\Scenarios\TriggerHandlers\UserConfirmedTriggerHandler
+	- Crm\ScenariosModule\Scenarios\TriggerHandlers\UserSignedInTriggerHandler
 	- Crm\ScenariosModule\Engine\JobParamsRedactor
 	- Crm\ScenariosModule\Engine\Validator\ScenarioConditionValidator
 	- Crm\ScenariosModule\Engine\Validator\TriggerOutputParamsRetriever
